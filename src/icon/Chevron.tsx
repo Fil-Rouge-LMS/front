@@ -1,20 +1,20 @@
 import type { SVGProps } from "react";
 
-export type ChevronDirection = "gauche" | "droit" | "haut" | "bas";
+export type ChevronDirection  = "left" | "right" | "up" | "down";
 
 type ChevronProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
-  direction?: ChevronDirection;
+  direction?: ChevronDirection ;
 };
 
 // Un tracé par direction : pointe du chevron vers le côté demandé
 const paths: Record<ChevronDirection, string> = {
-  gauche: "M15 18l-6-6 6-6",
-  droit: "M9 18l6-6-6-6",
-  haut: "M18 15l-6-6-6 6",
-  bas: "M6 9l6 6 6-6",
+  left: "M15 18l-6-6 6-6",
+  right: "M9 18l6-6-6-6",
+  up: "M18 15l-6-6-6 6",
+  down: "M6 9l6 6 6-6",
 };
 
-export default function Chevron({ direction = "droit", ...props }: ChevronProps) {
+export default function Chevron({ direction = "right", ...props }: ChevronProps) {
   return (
     <svg
       width={18}
