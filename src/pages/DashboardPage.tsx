@@ -30,7 +30,7 @@ export function DashboardPage() {
           type="button"
           onClick={() => void handleSignOut()}
           disabled={isSigningOut}
-          className="min-h-11 cursor-pointer rounded-full px-4 font-medium text-brand hover:bg-field disabled:cursor-progress"
+          className="min-h-11 cursor-pointer rounded-full px-4 font-medium text-brand hover:bg-surface-subtle disabled:cursor-progress"
         >
           Se déconnecter
         </button>
@@ -39,16 +39,16 @@ export function DashboardPage() {
         <h1 className="text-[30px] leading-[1.12] font-semibold tracking-[-0.035em]">
           Tableau de bord
         </h1>
-        <p role="status" className="mt-2 text-base text-muted">
+        <p role="status" className="mt-2 text-base text-ink-muted">
           Vous êtes connecté en tant que {user.name}.
         </p>
-        <dl className="mt-8 flex flex-col gap-4 rounded-[14px] bg-field p-6">
+        <dl className="mt-8 flex flex-col gap-4 rounded-[14px] bg-surface-subtle p-6">
           <div>
-            <dt className="text-sm text-muted">Adresse e-mail</dt>
+            <dt className="text-sm text-ink-muted">Adresse e-mail</dt>
             <dd className="font-medium break-words">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">
+            <dt className="text-sm text-ink-muted">
               {user.roles.length > 1 ? 'Rôles' : 'Rôle'}
             </dt>
             <dd className="font-medium">

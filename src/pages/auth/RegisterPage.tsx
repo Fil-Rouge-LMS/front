@@ -10,11 +10,11 @@ export function RegisterPage() {
       subtitle="Quelques secondes suffisent."
     >
       <RegisterForm />
-      <p className="-mt-2 text-sm text-muted">
+      <p className="-mt-2 text-sm text-ink-muted">
         Déjà un compte ?{' '}
         <Link
           to="/connexion"
-          className="font-medium text-brand hover:text-brand-dark"
+          className="font-medium text-brand hover:text-brand-hover"
         >
           Se connecter
         </Link>

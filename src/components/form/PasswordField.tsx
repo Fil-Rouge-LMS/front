@@ -50,7 +50,7 @@ export function PasswordField({
         aria-label={
           isVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
         }
-        className="absolute top-1/2 right-1.5 min-h-10 -translate-y-1/2 cursor-pointer rounded-lg px-2.5 text-[13px] font-medium text-muted hover:text-ink"
+        className="absolute top-1/2 right-1.5 min-h-10 -translate-y-1/2 cursor-pointer rounded-lg px-2.5 text-[13px] font-medium text-ink-muted hover:text-ink"
       >
         {isVisible ? 'Masquer' : 'Afficher'}
       </button>

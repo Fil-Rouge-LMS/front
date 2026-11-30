@@ -10,11 +10,11 @@ export function StudentLoginPage() {
       subtitle="Retrouvez vos cours là où vous les avez laissés."
     >
       <LoginForm />
-      <p className="-mt-2 text-sm text-muted">
+      <p className="-mt-2 text-sm text-ink-muted">
         Pas encore de compte ?{' '}
         <Link
           to="/inscription"
-          className="font-medium text-brand hover:text-brand-dark"
+          className="font-medium text-brand hover:text-brand-hover"
         >
           Créer mon compte
         </Link>

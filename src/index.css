@@ -150,3 +150,34 @@
     @apply bg-surface text-ink font-sans text-body antialiased;
   }
 }
+
+/* Decorative shapes of the Octet logo and of the emblem shown above the
+   sign-in forms (LoginEmblem, OctetLogo). */
+@layer components {
+  .octet-tile {
+    background: linear-gradient(145deg, var(--color-brand-light) 0%, var(--color-brand) 100%);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .octet-glass {
+    background: linear-gradient(160deg, #ffffffd6 0%, #ffffff66 100%);
+    border: 1px solid #fffffff2;
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .octet-grid {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: center;
+    mask-image: radial-gradient(circle at center, #000 22%, transparent 68%);
+  }
+
+  .octet-glow {
+    background: radial-gradient(circle at 35% 35%, var(--color-brand-glow) 0%, var(--color-brand) 70%);
+    filter: blur(26px);
+    opacity: 0.32;
+  }
+}

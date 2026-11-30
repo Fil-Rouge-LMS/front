@@ -35,7 +35,7 @@ export function AuthLayout({
       <main className="flex flex-1 items-center justify-center px-6 pt-2 pb-24">
         <div className="flex w-full max-w-[400px] flex-col items-center gap-7 text-center">
           <LoginEmblem icon={icon} />
-          <div className="octet-rise flex w-full flex-col gap-[22px]">
+          <div className="motion-safe:animate-rise flex w-full flex-col gap-[22px]">
             <div className="flex flex-col gap-2">
               {badge && (
                 <span className="self-center rounded-full bg-brand-soft px-2.5 py-[3px] text-[13px] font-medium text-brand">
@@ -45,7 +45,7 @@ export function AuthLayout({
               <h1 className="text-[30px] leading-[1.12] font-semibold tracking-[-0.035em]">
                 {title}
               </h1>
-              <p className="text-base text-muted">{subtitle}</p>
+              <p className="text-base text-ink-muted">{subtitle}</p>
             </div>
             {children}
           </div>

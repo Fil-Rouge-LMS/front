@@ -96,7 +96,7 @@ export function LoginForm() {
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 self-center rounded-full bg-brand px-8 font-semibold text-white hover:bg-brand-dark disabled:cursor-progress disabled:bg-[#4A47A8]"
+        className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 self-center rounded-full bg-brand px-8 font-semibold text-white hover:bg-brand-hover disabled:cursor-progress disabled:bg-[#4A47A8]"
       >
         {isSubmitting ? 'Connexion en cours…' : 'Se connecter'}
       </button>

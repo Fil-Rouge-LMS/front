@@ -7,7 +7,7 @@ export function ProtectedRoute() {
 
   if (status === 'loading') {
     return (
-      <p role="status" className="p-6 text-center text-muted">
+      <p role="status" className="p-6 text-center text-ink-muted">
         Chargement…
       </p>
     )

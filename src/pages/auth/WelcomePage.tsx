@@ -15,13 +15,13 @@ export function WelcomePage() {
       >
         <Link
           to="/inscription"
-          className="flex min-h-[46px] items-center justify-center rounded-full bg-brand px-[30px] font-semibold text-white hover:bg-brand-dark"
+          className="flex min-h-[46px] items-center justify-center rounded-full bg-brand px-[30px] font-semibold text-white hover:bg-brand-hover"
         >
           Créer mon compte
         </Link>
         <Link
           to="/connexion"
-          className="flex min-h-11 items-center px-2.5 font-medium text-brand hover:text-brand-dark"
+          className="flex min-h-11 items-center px-2.5 font-medium text-brand hover:text-brand-hover"
         >
           J'ai déjà un compte
         </Link>
