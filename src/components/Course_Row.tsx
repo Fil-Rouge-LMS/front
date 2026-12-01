@@ -5,7 +5,7 @@ import { LEVEL_LABELS, type Level } from '../utils/levels'
 export type Course = {
   id: string
   title: string
-  // Nom du formateur
+  // Instructor name
   instructor: string
   level: Level
   moduleCount: number
@@ -15,14 +15,13 @@ export type Course = {
 
 type CourseRowProps = {
   course: Course
-  // Actions du menu « ⋯ » (facultatif : sans actions, pas de menu)
+  // Actions for the "⋯" menu (without actions, no menu)
   actions?: ActionMenuItem[]
 }
 
-// « 1 module », « 5 modules »
 const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? 's' : ''}`
 
-// Ligne de liste : titre, « formateur · niveau · modules · apprenants », statut
+// List row: title, "instructor · level · modules · learners", status
 export function Course_Row({ course, actions }: CourseRowProps) {
   const details = [
     course.instructor,

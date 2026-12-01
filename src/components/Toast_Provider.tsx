@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ToastContext } from '../hooks/useToast'
 
-// Temps d'affichage du toast & durée de l'animation de sortie
+// Toast display time & exit animation duration
 const VISIBLE_DURATION_MS = 3000
 const LEAVE_DURATION_MS = 200
 
 type ToastState = {
-  // Change à chaque nouveau toast pour relancer l'animation d'entrée
+  // Changes with each new toast to restart the enter animation
   id: number
   message: string
   isLeaving: boolean
@@ -21,10 +21,10 @@ export function Toast_Provider({ children }: { children: ReactNode }) {
     timeoutsRef.current = []
   }
 
-  // Annuler les minuteurs si l'app est démontée
+  // Clear the timers if the app unmounts
   useEffect(() => clearTimeouts, [])
 
-  // Nouveau toast remplace celui en cours
+  // A new toast replaces the current one
   const showToast = useCallback((message: string) => {
     clearTimeouts()
     setToast({ id: Date.now(), message, isLeaving: false })
@@ -41,7 +41,7 @@ export function Toast_Provider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={showToast}>
       {children}
 
-      {/* Zone toujours présente pour que les lecteurs d'écran annoncent chaque message */}
+      {/* Always-present region so screen readers announce every message */}
       <div
         role="status"
         aria-live="polite"

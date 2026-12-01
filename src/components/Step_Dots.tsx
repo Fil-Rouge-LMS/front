@@ -1,14 +1,14 @@
 import type { HTMLAttributes } from 'react'
 
 type StepDotsProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  // Nombre total d'étapes
+  // Total number of steps
   total: number
-  // Étape en cours
+  // Current step
   current: number
 }
 
-// Indicateur d'étapes
-// Étapes à venir en gris
+// Step indicator
+// Upcoming steps in gray
 export function Step_Dots({ total, current, className = '', ...props }: StepDotsProps) {
   return (
     <div

@@ -2,25 +2,25 @@ import { useId } from 'react'
 import { Text_Button } from './Text_Button'
 
 export type InfoItem = {
-  // Titre de la ligne (ex. « Nom »)
+  // Row title
   label: string
-  // Valeur en gris sous le titre (ex. « Nadia Benali »)
+  // Value in gray below the title
   value: string
-  // Action à droite (facultatif : sans onAction, pas de bouton)
+  // Action on the right (without onAction, no button)
   onAction?: () => void
-  // Texte du bouton (par défaut « Modifier »)
+  // Button text (defaults to "Modifier")
   actionLabel?: string
 }
 
 type InfoSectionProps = {
-  // Titre gris au-dessus de la carte (ex. « Informations »)
+  // Gray title above the card
   title: string
-  // Lignes de la carte : un élément du tableau = une ligne
+  // Card rows: one array item = one row
   items: InfoItem[]
   className?: string
 }
 
-// Section de paramètres : un titre puis une carte avec une ligne par information
+// Settings section: a title then a card with one row per piece of information
 export function Info_Section({ title, items, className = '' }: InfoSectionProps) {
   const titleId = useId()
 

@@ -1,7 +1,7 @@
 import { useId, type TextareaHTMLAttributes } from 'react'
 
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  // Message d'erreur affiché sous le champ
+  // Error message shown below the field
   error?: string
 }
 
@@ -11,7 +11,7 @@ const BASE_CLASSES =
 const NORMAL_CLASSES = 'border-transparent focus:border-brand focus:shadow-focus-ring'
 const ERROR_CLASSES = 'border-danger'
 
-// Zone de texte sur plusieurs lignes, redimensionnable en hauteur
+// Multi-line text area, vertically resizable
 export function Textarea({ className = '', error, id, rows = 3, ...props }: TextareaProps) {
   const generatedId = useId()
   const textareaId = id ?? generatedId

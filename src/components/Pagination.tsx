@@ -1,16 +1,16 @@
 import { useState } from 'react'
 
 type PaginationProps = {
-  // Nombre total d'éléments
+  // Total number of items
   totalItems: number
-  // Nombre d'éléments par page
+  // Number of items per page
   pageSize: number
-  // Mode contrôlé : page en cours
+  // Controlled mode: current page
   page?: number
-  // Mode libre : page de départ
+  // Uncontrolled mode: initial page
   defaultPage?: number
   onPageChange?: (page: number) => void
-  // Nom des éléments dans le texte de gauche
+  // Item name in the text on the left
   itemLabel?: string
   className?: string
 }
@@ -60,7 +60,7 @@ export function Pagination({
     <div className={`flex items-center justify-between gap-4 ${className}`}>
       <p className="text-body text-ink-subtle">{summary}</p>
 
-      {/* Pas de numéros de page s'il n'y a qu'une seule page */}
+      {/* No page numbers when there is only one page */}
       {totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center gap-1">
           {getPageList(currentPage, totalPages).map((item, index) =>

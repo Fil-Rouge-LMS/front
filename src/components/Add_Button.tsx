@@ -1,5 +1,4 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { Plus } from '../icon/Plus'
 
 export type AddButtonStatus = 'default' | 'disabled' | 'pending'
 
@@ -31,7 +30,6 @@ export function Add_Button({
       {...props}
     >
       <span className={`inline-flex items-center gap-2 ${isPending ? 'invisible' : ''}`}>
-        <Plus />
         {children}
       </span>
 

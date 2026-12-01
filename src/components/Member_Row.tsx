@@ -6,18 +6,18 @@ export type Member = {
   id: string
   name: string
   email: string
-  // Rôle affiché après l'e-mail (ex. « Formateur »)
+  // Role shown after the email
   role: string
   status: StatusType
 }
 
 type MemberRowProps = {
   member: Member
-  // Actions du menu « ⋯ » (facultatif : sans actions, pas de menu)
+  // Actions for the "⋯" menu (without actions, no menu)
   actions?: ActionMenuItem[]
 }
 
-// Ligne de liste : avatar, nom, e-mail · rôle, statut et menu d'actions
+// List row: avatar, name, email · role, status and actions menu
 export function Member_Row({ member, actions }: MemberRowProps) {
   return (
     <li className="flex items-center gap-4 border-b border-line py-4">

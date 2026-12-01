@@ -6,8 +6,8 @@ type EmailInputProps = Omit<InputProps, 'type'>
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const EMAIL_ERROR = 'Saisissez une adresse e-mail valide.'
 
-// Champ e-mail : l'adresse est vérifiée quand on quitte le champ,
-// puis à chaque frappe tant que l'erreur est affichée
+// Email field: the address is validated on blur,
+// then on every keystroke while the error is shown
 export function Email_Input({ error, onBlur, onChange, ...props }: EmailInputProps) {
   const [localError, setLocalError] = useState<string>()
 
@@ -20,7 +20,7 @@ export function Email_Input({ error, onBlur, onChange, ...props }: EmailInputPro
       type="email"
       autoComplete="email"
       {...props}
-      // Une erreur passée par le parent (ex. renvoyée par le serveur) est prioritaire
+      // An error passed by the parent (e.g. returned by the server) takes priority
       error={error ?? localError}
       onBlur={(event) => {
         validate(event.target.value)

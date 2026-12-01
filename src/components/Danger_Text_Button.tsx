@@ -11,7 +11,6 @@ const STATUS_CLASSES: Record<DangerTextButtonStatus, string> = {
   disabled: 'text-ink-disabled cursor-not-allowed',
 }
 
-// Même style que Text_Button, mais en rouge pour les actions destructives
 export function Danger_Text_Button({
   status = 'default',
   type = 'button',

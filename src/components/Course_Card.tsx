@@ -2,74 +2,63 @@ import { Level_Badge } from './Level_Badge'
 import { Category_Badge } from './Category_Badge'
 import { Completion_Badge } from './Completion_Badge'
 import { Progress_Bar } from './Progress_Bar'
-import { ArrowRight } from '../icon/ArrowRight'
-import { Clock } from '../icon/Clock'
-import { Image } from '../icon/Image'
-import { Lesson } from '../icon/Lesson'
-import { Modules } from '../icon/Modules'
 import type { Level } from '../utils/levels'
 
-// not_enrolled : bouton « S'inscrire au cours »
-// in_progress : barre de progression
-// completed : pastille « Cours terminé »
 export type CourseCardStatus = 'not_enrolled' | 'in_progress' | 'completed'
 
 type CourseCardProps = {
-  // Type du cours, en haut à droite de l'image (ex. « Web »)
+  // Course type
   category: string
   level: Level
   title: string
-  // Sous-titre sous le titre
+  // Subtitle below the title
   description: string
   moduleCount: number
   lessonCount: number
-  // Durée totale en heures
+  // Total duration in hours
   hours: number
-  // Image du cours (facultatif : sans image, un fond gris avec une icône)
+  // Course image (optional: without it, a gray background with an icon)
   imageUrl?: string
   status: CourseCardStatus
-  // Progression en pourcentage, utilisée seulement avec status="in_progress"
+  // Progress percentage, only used with status="in_progress"
   progress?: number
-  // Clic sur « S'inscrire au cours » (ex. redirection vers la page du cours)
+  // Click on the enroll button
   onEnroll?: () => void
   className?: string
 }
 
-// « 1 module », « 5 modules »
+// "1 module", "5 modules"
 const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? 's' : ''}`
 
-// Carte de cours : image avec niveau et type, titre, description, infos, puis l'état du cours
+// Course card: image with level and type, title, description, details, then the course status
 export function Course_Card({
   category,
   level,
   title,
   description,
-  moduleCount,
-  lessonCount,
-  hours,
   imageUrl,
   status,
   progress = 0,
   onEnroll,
   className = '',
 }: CourseCardProps) {
-  const details = [
-    { icon: <Modules />, text: plural(moduleCount, 'module') },
-    { icon: <Lesson />, text: plural(lessonCount, 'leçon') },
-    { icon: <Clock />, text: `${hours} h` },
-  ]
+  // const details = [
+  //   { icon: <Modules />, text: plural(moduleCount, 'module') },
+  //   { icon: <Lesson />, text: plural(lessonCount, 'leçon') },
+  //   { icon: <Clock />, text: `${hours} h` },
+  // ]
 
   return (
     <article
       className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${className}`}
     >
-      {/* Image avec le niveau à gauche et le type à droite */}
+      {/* Image with the level on the left and the type on the right */}
       <div className="relative aspect-video bg-linear-to-br from-surface-subtle to-line">
         {imageUrl ? (
           <img src={imageUrl} alt="" className="size-full object-cover" />
         ) : (
           <div className="flex size-full items-center justify-center text-ink">
-            <Image />
+            {/* <Image /> */}
           </div>
         )}
 
@@ -79,22 +68,22 @@ export function Course_Card({
         </Category_Badge>
       </div>
 
-      {/* Titre, description et infos */}
+      {/* Title, description and details */}
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="text-headline text-ink">{title}</h3>
         <p className="text-body text-ink-muted">{description}</p>
 
         <ul className="mt-2 flex flex-wrap gap-4 text-body-sm text-ink-subtle">
-          {details.map((detail) => (
+          {/* {details.map((detail) => (
             <li key={detail.text} className="flex items-center gap-1.5">
               {detail.icon}
               {detail.text}
             </li>
-          ))}
+          ))} */}
         </ul>
       </div>
 
-      {/* Bas de la carte : change selon l'état du cours */}
+      {/* Card footer: depends on the course status */}
       <div className="border-t border-line">
         {status === 'not_enrolled' && (
           <button
@@ -103,7 +92,7 @@ export function Course_Card({
             className="flex w-full cursor-pointer items-center justify-between px-5 py-4 text-body-strong font-semibold text-ink transition-colors outline-none hover:bg-surface-hover focus-visible:bg-surface-hover"
           >
             S’inscrire au cours
-            <ArrowRight />
+            {/* <ArrowRight /> */}
           </button>
         )}
 

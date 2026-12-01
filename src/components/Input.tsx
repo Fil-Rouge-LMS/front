@@ -20,7 +20,7 @@ const BASE_CLASSES =
 const NORMAL_CLASSES = 'border-transparent focus:border-brand focus:shadow-focus-ring'
 const ERROR_CLASSES = 'border-danger'
 
-// bordure rouge et message sous le champ en cas d'erreur
+// Red border and message below the field on error
 export function Input({
   type = 'text',
   className = '',

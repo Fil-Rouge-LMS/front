@@ -2,24 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { Text_Button } from './Text_Button'
 
 type CopyCardProps = {
-  // Titre de la carte (ex. « Lien d'inscription »)
+  // Card title
   label: string
-  // Texte affiché en gris (ex. « ecole.octet.app »)
+  // Text displayed in gray
   value: string
-  // Texte réellement copié, si différent de celui affiché (ex. « https://ecole.octet.app/inscription »)
+  // Text actually copied, if different from the displayed one
   copyValue?: string
   className?: string
 }
 
-// Durée pendant laquelle « Copié » reste affiché
+// How long "Copié" stays displayed
 const COPIED_DURATION_MS = 2000
 
-// Carte avec un titre, une valeur et un bouton « Copier » qui copie la valeur dans le presse-papiers
+// Card with a title, a value and a copy button that copies the value to the clipboard
 export function Copy_Card({ label, value, copyValue, className = '' }: CopyCardProps) {
   const [isCopied, setIsCopied] = useState(false)
   const timeoutRef = useRef<number | undefined>(undefined)
 
-  // On annule le minuteur si la carte disparaît avant la fin
+  // Clear the timer if the card unmounts before it ends
   useEffect(() => () => window.clearTimeout(timeoutRef.current), [])
 
   const copy = async () => {
@@ -29,7 +29,7 @@ export function Copy_Card({ label, value, copyValue, className = '' }: CopyCardP
       window.clearTimeout(timeoutRef.current)
       timeoutRef.current = window.setTimeout(() => setIsCopied(false), COPIED_DURATION_MS)
     } catch (error) {
-      // Le navigateur peut refuser l'accès au presse-papiers (page non sécurisée, permission refusée)
+      // The browser may deny clipboard access (insecure page, permission denied)
       console.error('Impossible de copier :', error)
     }
   }
@@ -47,7 +47,7 @@ export function Copy_Card({ label, value, copyValue, className = '' }: CopyCardP
         {isCopied ? 'Copié' : 'Copier'}
       </Text_Button>
 
-      {/* Annonce « copié » aux lecteurs d'écran */}
+      {/* Announces the copy to screen readers */}
       <span role="status" className="sr-only">
         {isCopied ? `${label} copié` : ''}
       </span>

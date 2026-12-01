@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react'
 export type ProgressBarThickness = 'thin' | 'thick'
 
 type ProgressBarProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  // Progression en pourcentage
+  // Progress percentage
   value: number
   thickness?: ProgressBarThickness
 }
@@ -13,7 +13,7 @@ const THICKNESS_CLASSES: Record<ProgressBarThickness, string> = {
   thick: 'h-2',
 }
 
-// Barre de progression bleue --> devient verte à 100 %
+// Blue progress bar --> turns green at 100%
 export function Progress_Bar({
   value,
   thickness = 'thin',

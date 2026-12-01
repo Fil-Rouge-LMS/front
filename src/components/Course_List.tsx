@@ -2,14 +2,14 @@ import { Course_Row, type Course } from './Course_Row'
 import type { ActionMenuItem } from './Action_Menu'
 
 type CourseListProps = {
-  // Cours à afficher : un élément du tableau = une ligne
+  // Courses to display: one array item = one row
   courses: Course[]
-  // Actions du menu « ⋯ » de chaque ligne, calculées pour chaque cours (facultatif)
+  // Actions for each row's "⋯" menu, computed per course
   getActions?: (course: Course) => ActionMenuItem[]
   className?: string
 }
 
-// Liste de cours, une ligne par cours
+// List of courses, one row per course
 export function Course_List({ courses, getActions, className = '' }: CourseListProps) {
   return (
     <ul className={`flex flex-col ${className}`}>

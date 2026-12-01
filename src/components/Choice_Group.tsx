@@ -6,16 +6,16 @@ export type ChoiceOption<T extends string = string> = {
 }
 
 type ChoiceGroupProps<T extends string> = {
-  // Liste des choix : ajouter un élément au tableau ajoute un bouton
+  // List of choices: adding an item to the array adds a button
   options: ChoiceOption<T>[]
-  // Mode contrôlé : la valeur vient du parent
+  // Controlled mode: the value comes from the parent
   value?: T
-  // Mode libre : valeur de départ, le composant gère ensuite son état tout seul
+  // Uncontrolled mode: initial value, then the component manages its own state
   defaultValue?: T
   onChange?: (value: T) => void
-  // Nom du groupe lu par les lecteurs d'écran (ex. « Niveau »)
+  // Group name read by screen readers
   'aria-label'?: string
-  // Nom envoyé avec le formulaire (facultatif)
+  // Name submitted with the form (optional)
   name?: string
   className?: string
 }
@@ -26,7 +26,7 @@ const BASE_CLASSES =
 const SELECTED_CLASSES = 'border-brand bg-brand-soft font-semibold text-brand'
 const UNSELECTED_CLASSES = 'border-line-strong bg-surface text-ink hover:bg-surface-hover'
 
-// Choix unique parmi plusieurs boutons de même largeur, sur une ligne
+// Single choice among several equal-width buttons, on one row
 export function Choice_Group<T extends string>({
   options,
   value,
@@ -49,7 +49,7 @@ export function Choice_Group<T extends string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      // Autant de colonnes que de choix, toutes de la même largeur
+      // One column per choice, all the same width
       className={`grid auto-cols-fr grid-flow-col gap-2 ${className}`}
     >
       {options.map((option) => {
@@ -60,7 +60,6 @@ export function Choice_Group<T extends string>({
             key={option.value}
             className={`${BASE_CLASSES} ${isSelected ? SELECTED_CLASSES : UNSELECTED_CLASSES}`}
           >
-            {/* Vrai bouton radio, caché : gère le clavier (flèches) et les formulaires */}
             <input
               type="radio"
               name={name ?? generatedName}

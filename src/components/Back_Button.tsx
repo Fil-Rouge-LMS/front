@@ -1,5 +1,4 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { ChevronLeft } from '../icon/ChevronLeft'
 
 export type BackButtonStatus = 'default' | 'disabled'
 
@@ -26,7 +25,6 @@ export function Back_Button({
       className={`-ml-0.5 flex items-center gap-1 self-start border-0 bg-transparent p-0 text-body-sm font-medium no-underline transition-colors ${STATUS_CLASSES[status]} ${className}`}
       {...props}
     >
-      <ChevronLeft />
       {children}
     </button>
   )

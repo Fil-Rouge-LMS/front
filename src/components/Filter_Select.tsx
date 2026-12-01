@@ -1,31 +1,31 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Check } from '../icon/Check'
-import { ChevronDown } from '../icon/ChevronDown'
+// import { Check } from '../icon/Check'
+// import { ChevronDown } from '../icon/ChevronDown'
 
 export type FilterOption<T extends string = string> = {
   value: T
-  // Texte affiché dans la liste (ex. « Tous les niveaux »)
+  // Text shown in the list
   label: string
-  // Texte plus court affiché dans le bouton (ex. « Tous »). Par défaut : label
+  // Shorter text shown in the button. Defaults to label
   shortLabel?: string
-  // Nombre d'éléments correspondants, affiché à droite dans la liste
+  // Number of matching items, shown on the right in the list
   count?: number
 }
 
 type FilterSelectProps<T extends string> = {
-  // Nom du filtre affiché en gris dans le bouton (ex. « Niveau »)
+  // Filter name shown in gray in the button
   label: string
-  // Liste des choix : ajouter un élément au tableau ajoute une ligne
+  // List of choices: adding an item to the array adds a row
   options: FilterOption<T>[]
-  // Mode contrôlé : la valeur vient du parent
+  // Controlled mode: the value comes from the parent
   value?: T
-  // Mode libre : valeur de départ (par défaut le premier choix)
+  // Uncontrolled mode: initial value (defaults to the first choice)
   defaultValue?: T
   onChange?: (value: T) => void
   className?: string
 }
 
-// Bouton « Niveau Tous ⌄ » qui ouvre en dessous une liste de choix avec leur nombre
+// Button that opens a dropdown list of choices with their counts
 export function Filter_Select<T extends string>({
   label,
   options,
@@ -38,19 +38,19 @@ export function Filter_Select<T extends string>({
   const [localValue, setLocalValue] = useState(defaultValue ?? options[0]?.value)
   const selectedValue = value ?? localValue
   const selectedOption = options.find((option) => option.value === selectedValue)
-  // Un filtre est actif dès qu'on n'est plus sur le premier choix (« Tous »)
+  // A filter is active as soon as the first choice ("all") is no longer selected
   const isFiltered = selectedValue !== options[0]?.value
 
   const [isOpen, setIsOpen] = useState(false)
-  // Ligne survolée / choisie au clavier
+  // Row hovered / highlighted with the keyboard
   const [activeIndex, setActiveIndex] = useState(0)
 
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
-  // Quand la liste s'ouvre : on lui donne le focus clavier
-  // et on la ferme si on clique ailleurs dans la page
+  // When the list opens: give it keyboard focus
+  // and close it when clicking elsewhere on the page
   useEffect(() => {
     if (!isOpen) return
     listRef.current?.focus()
@@ -138,11 +138,11 @@ export function Filter_Select<T extends string>({
         <span className="font-semibold text-ink">
           {selectedOption?.shortLabel ?? selectedOption?.label}
         </span>
-        <ChevronDown
+        {/* <ChevronDown
           className={`ml-1.5 text-ink-subtle transition-transform ${isOpen ? 'rotate-180' : ''}`}
-        />
+        /> */}
 
-        {/* Pastille dans le coin, qui dépasse du bouton, quand un filtre est actif */}
+        {/* Dot in the corner, overlapping the button edge, when a filter is active */}
         {isFiltered && (
           <span
             aria-hidden="true"
@@ -180,7 +180,7 @@ export function Filter_Select<T extends string>({
                 {option.count !== undefined && (
                   <span className="text-body text-ink-subtle tabular-nums">{option.count}</span>
                 )}
-                {isSelected && <Check className="text-ink" />}
+                {/* {isSelected && <Check className="text-ink" />} */}
               </li>
             )
           })}

@@ -2,14 +2,14 @@ import { Member_Row, type Member } from './Member_Row'
 import type { ActionMenuItem } from './Action_Menu'
 
 type MemberListProps = {
-  // Membres à afficher : un élément du tableau = une ligne
+  // Members to display: one array item = one row
   members: Member[]
-  // Actions du menu « ⋯ » de chaque ligne, calculées pour chaque membre (facultatif)
+  // Actions for each row's "⋯" menu, computed per member
   getActions?: (member: Member) => ActionMenuItem[]
   className?: string
 }
 
-// Liste de membres, une ligne par personne
+// List of members, one row per person
 export function Member_List({ members, getActions, className = '' }: MemberListProps) {
   return (
     <ul className={`flex flex-col ${className}`}>

@@ -1,25 +1,24 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { More } from '../icon/More'
 
 export type ActionMenuItem =
   | {
       label: string
       onSelect: () => void
-      // Action destructive affichée en rouge (ex. « Supprimer »)
+      // Destructive action shown in red
       danger?: boolean
     }
-  // Trait de séparation entre deux groupes d'actions
+  // Divider line between two groups of actions
   | { separator: true }
 
 type ActionMenuProps = {
-  // Liste des actions : ajouter un élément au tableau ajoute une ligne
+  // List of actions: adding an item to the array adds a row
   items: ActionMenuItem[]
-  // Nom du bouton « ⋯ » lu par les lecteurs d'écran
+  // Name of the "⋯" button read by screen readers
   'aria-label'?: string
   className?: string
 }
 
-// Bouton « ⋯ » qui ouvre en dessous un menu d'actions
+// button that opens a menu of actions below it
 export function Action_Menu({
   items,
   'aria-label': ariaLabel = "Plus d'actions",
@@ -33,8 +32,8 @@ export function Action_Menu({
   const getMenuItems = () =>
     Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? [])
 
-  // Quand le menu s'ouvre : focus sur la première action,
-  // et fermeture si on clique ailleurs dans la page
+  // When the menu opens: focus the first action,
+  // and close it when clicking anywhere else on the page
   useEffect(() => {
     if (!isOpen) return
     menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
@@ -100,7 +99,6 @@ export function Action_Menu({
         }}
         className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors outline-none hover:bg-surface-subtle hover:text-ink focus-visible:shadow-focus-ring"
       >
-        <More />
       </button>
 
       {isOpen && (

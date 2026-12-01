@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { Link } from '../icon/Link'
+// import { Link } from '../icon/Link'
 
 export type CopyLinkButtonStatus = 'default' | 'disabled'
 
@@ -26,7 +26,7 @@ export function Copy_Link_Button({
       className={`inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-[9px] text-body-sm font-medium no-underline transition-colors ${STATUS_CLASSES[status]} ${className}`}
       {...props}
     >
-      <Link />
+      {/* <Link /> */}
       {children}
     </button>
   )

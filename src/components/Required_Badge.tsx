@@ -3,8 +3,8 @@ import type { HTMLAttributes } from 'react'
 export type RequiredBadgeVariant = 'soft' | 'outline'
 
 type RequiredBadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  // soft : fond bleuté 
-  // outline : contour bleu sur fond blanc
+  // soft: bluish background
+  // outline: blue border on white background
   variant?: RequiredBadgeVariant
 }
 

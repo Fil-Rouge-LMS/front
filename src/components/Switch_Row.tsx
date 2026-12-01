@@ -2,9 +2,9 @@ import { useId } from 'react'
 import { Switch, type SwitchProps } from './Switch'
 
 type SwitchRowProps = Omit<SwitchProps, 'aria-labelledby' | 'aria-describedby'> & {
-  // Texte principal à gauche
+  // Main text on the left
   label: string
-  // Sous-titre gris facultatif sous le texte
+  // Optional gray subtitle below the text
   description?: string
 }
 

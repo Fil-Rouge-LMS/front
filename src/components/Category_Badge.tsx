@@ -3,12 +3,12 @@ import type { HTMLAttributes } from 'react'
 export type CategoryBadgeVariant = 'soft' | 'white'
 
 type CategoryBadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  // soft : fond gris clair / white : fond blanc (ex. posé sur l'image d'une carte)
+  // soft: light gray background / white: white background
   variant?: CategoryBadgeVariant
 }
 
-// Pastille grise indiquant le type de leçon (ex. « Web »).
-// Même taille que Level_Badge, le texte est libre.
+// Gray pill showing the lesson type (e.g. "Web").
+// Same size as Level_Badge, the text is free.
 export function Category_Badge({
   variant = 'soft',
   className = '',

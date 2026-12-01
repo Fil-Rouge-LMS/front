@@ -7,25 +7,26 @@ export type LevelBadgeVariant = 'soft' | 'white'
 
 type LevelBadgeProps = HTMLAttributes<HTMLSpanElement> & {
   level: Level
-  // soft : fond coloré clair / white : fond blanc (ex. posé sur l'image d'une carte)
+  // soft: light colored background / white: white background (e.g. on top of a card image)
   variant?: LevelBadgeVariant
 }
 
-// Couleur du texte de chaque niveau (variables de index.css)
+// Text color for each level
 const LEVEL_TEXT_CLASSES: Record<Level, string> = {
   beginner: 'text-beginner',
   intermediate: 'text-warning',
   advanced: 'text-brand',
 }
 
-// Couleur du fond de chaque niveau en style « soft »
+// Background color for each level in "soft" style
 const LEVEL_SOFT_BG_CLASSES: Record<Level, string> = {
   beginner: 'bg-beginner-soft',
   intermediate: 'bg-warning-soft',
   advanced: 'bg-brand-soft',
 }
 
-// Pastille de niveau : vert (débutant), orange (intermédiaire), bleu (avancé)
+// Level badge: 
+// beginner, intermediate, advanced
 export function Level_Badge({
   level,
   variant = 'soft',

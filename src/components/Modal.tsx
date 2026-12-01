@@ -2,18 +2,18 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Small_Primary_Button, type SmallPrimaryButtonStatus } from './Small_Primary_Button'
 
 type ModalProps = {
-  // Affiche ou cache la modale
+  // Shows or hides the modal
   open: boolean
   onClose: () => void
-  // Texte gris au-dessus du titre
+  // Gray text above the title
   eyebrow?: string
   title: string
-  // Contenu de la modale
+  // Modal content
   children: ReactNode
-  // Bouton principal
+  // Primary button
   onConfirm?: () => void
   confirmLabel?: string
-  // Afficher le chargement ou griser le bouton principal
+  // Show loading or disable the primary button
   confirmStatus?: SmallPrimaryButtonStatus
   cancelLabel?: string
 }
@@ -45,7 +45,7 @@ export function Modal({
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      // Clic sur le fond flouté = fermer
+      // Click on the blurred backdrop = close
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose()
       }}
