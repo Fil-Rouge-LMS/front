@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { roleLabel } from '../auth/roles'
 import { OctetLogo } from '../components/brand/OctetLogo'
+import { ImageUploadField } from '../components/media/ImageUploadField'
 import { useSession } from '../hooks/useSession'
 
 export function DashboardPage() {
@@ -21,6 +22,9 @@ export function DashboardPage() {
   }
 
   if (!user) return null
+
+  const canUploadImages =
+    user.roles.includes('TEACHER') || user.roles.includes('ADMIN')
 
   return (
     <div className="flex min-h-svh flex-col bg-white text-ink">
@@ -60,6 +64,19 @@ export function DashboardPage() {
           <p role="alert" className="mt-4 text-sm text-danger">
             La déconnexion a échoué. Réessayez.
           </p>
+        )}
+        {canUploadImages && (
+          // Temporary: lets teachers try the image upload until the lesson
+          // editor exists. To move there, with the lessonId of the lesson.
+          <section aria-labelledby="image-upload-title" className="mt-10">
+            <h2
+              id="image-upload-title"
+              className="mb-4 text-xl font-semibold tracking-[-0.02em]"
+            >
+              Ajouter une image
+            </h2>
+            <ImageUploadField />
+          </section>
         )}
       </main>
     </div>
