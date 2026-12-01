@@ -1,0 +1,46 @@
+import type { ButtonHTMLAttributes } from 'react'
+import { Plus } from '../icon/Plus'
+
+export type AddButtonStatus = 'default' | 'disabled' | 'pending'
+
+type AddButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> & {
+  status?: AddButtonStatus
+}
+
+const STATUS_CLASSES: Record<AddButtonStatus, string> = {
+  default: 'bg-brand hover:bg-brand-hover cursor-pointer',
+  disabled: 'bg-disabled-fill cursor-not-allowed',
+  pending: 'bg-brand cursor-not-allowed',
+}
+
+export function Add_Button({
+  status = 'default',
+  type = 'button',
+  className = '',
+  children,
+  ...props
+}: AddButtonProps) {
+  const isPending = status === 'pending'
+
+  return (
+    <button
+      type={type}
+      disabled={status !== 'default'}
+      aria-busy={isPending}
+      className={`relative inline-flex items-center justify-center rounded-full px-4 py-[9px] text-body-sm font-semibold text-on-brand no-underline transition-colors ${STATUS_CLASSES[status]} ${className}`}
+      {...props}
+    >
+      <span className={`inline-flex items-center gap-2 ${isPending ? 'invisible' : ''}`}>
+        <Plus />
+        {children}
+      </span>
+
+      {isPending && (
+        <span
+          aria-hidden="true"
+          className="absolute size-4 animate-spin rounded-full border-2 border-on-brand/30 border-t-on-brand"
+        />
+      )}
+    </button>
+  )
+}

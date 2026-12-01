@@ -1,0 +1,42 @@
+import type { ButtonHTMLAttributes } from 'react'
+
+export type SecondaryButtonStatus = 'default' | 'disabled' | 'pending'
+
+type SecondaryButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> & {
+  status?: SecondaryButtonStatus
+}
+
+const STATUS_CLASSES: Record<SecondaryButtonStatus, string> = {
+  default: 'text-ink hover:bg-surface-hover cursor-pointer',
+  disabled: 'text-ink-disabled cursor-not-allowed',
+  pending: 'text-ink cursor-not-allowed',
+}
+
+export function Secondary_Button({
+  status = 'default',
+  type = 'button',
+  className = '',
+  children,
+  ...props
+}: SecondaryButtonProps) {
+  const isPending = status === 'pending'
+
+  return (
+    <button
+      type={type}
+      disabled={status !== 'default'}
+      aria-busy={isPending}
+      className={`relative inline-flex items-center justify-center rounded-full border border-line-strong bg-surface px-4 py-[9px] text-body-sm font-medium no-underline transition-colors ${STATUS_CLASSES[status]} ${className}`}
+      {...props}
+    >
+      <span className={isPending ? 'invisible' : undefined}>{children}</span>
+
+      {isPending && (
+        <span
+          aria-hidden="true"
+          className="absolute size-4 animate-spin rounded-full border-2 border-ink/20 border-t-ink"
+        />
+      )}
+    </button>
+  )
+}
