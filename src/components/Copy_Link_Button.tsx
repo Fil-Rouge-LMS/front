@@ -1,10 +1,14 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 // import { Link } from '../icon/Link'
 
 export type CopyLinkButtonStatus = 'default' | 'disabled'
 
 type CopyLinkButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> & {
   status?: CopyLinkButtonStatus
+  // Icon before the text
+  iconLeft?: ReactNode
+  // Icon after the text
+  iconRight?: ReactNode
 }
 
 const STATUS_CLASSES: Record<CopyLinkButtonStatus, string> = {
@@ -16,6 +20,8 @@ export function Copy_Link_Button({
   status = 'default',
   type = 'button',
   className = '',
+  iconLeft,
+  iconRight,
   children = 'Copier le lien',
   ...props
 }: CopyLinkButtonProps) {
@@ -27,7 +33,9 @@ export function Copy_Link_Button({
       {...props}
     >
       {/* <Link /> */}
+      {iconLeft && <span aria-hidden="true" className="inline-flex shrink-0">{iconLeft}</span>}
       {children}
+      {iconRight && <span aria-hidden="true" className="inline-flex shrink-0">{iconRight}</span>}
     </button>
   )
 }

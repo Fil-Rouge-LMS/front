@@ -4,7 +4,7 @@ export type ShowToast = (message: string) => void
 
 export const ToastContext = createContext<ShowToast | null>(null)
 
-// Renvoie la fonction qui affiche un toast
+// Returns the function that shows a toast
 export function useToast() {
   const showToast = useContext(ToastContext)
   if (!showToast) {

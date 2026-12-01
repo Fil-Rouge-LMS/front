@@ -1,9 +1,13 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 export type AddButtonStatus = 'default' | 'disabled' | 'pending'
 
 type AddButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> & {
   status?: AddButtonStatus
+  // Icon before the text
+  iconLeft?: ReactNode
+  // Icon after the text
+  iconRight?: ReactNode
 }
 
 const STATUS_CLASSES: Record<AddButtonStatus, string> = {
@@ -16,6 +20,8 @@ export function Add_Button({
   status = 'default',
   type = 'button',
   className = '',
+  iconLeft,
+  iconRight,
   children,
   ...props
 }: AddButtonProps) {
@@ -30,7 +36,9 @@ export function Add_Button({
       {...props}
     >
       <span className={`inline-flex items-center gap-2 ${isPending ? 'invisible' : ''}`}>
+        {iconLeft && <span aria-hidden="true" className="inline-flex shrink-0">{iconLeft}</span>}
         {children}
+        {iconRight && <span aria-hidden="true" className="inline-flex shrink-0">{iconRight}</span>}
       </span>
 
       {isPending && (
