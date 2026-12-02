@@ -2,25 +2,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonds */
+  /* Backgrounds */
   --color-surface: #ffffff;
   --color-surface-subtle: #f5f5f7;
   --color-surface-hover: #fafafb;
   --color-surface-overlay: #fafafc99;
 
-  /* Bordures */
+  /* Borders */
   --color-line: #ededf0;
   --color-line-strong: #e5e5ea;
   --color-line-dashed: #d2d2d7;
 
-  /* Textes, du plus foncé au plus clair */
+  /* Text, from darkest to lightest */
   --color-ink: #1d1d1f;
   --color-ink-secondary: #3a3a3c;
   --color-ink-muted: #6e6e73;
   --color-ink-subtle: #8e8e93;
   --color-ink-disabled: #c7c7cc;
 
-  /* Couleur principale et ses variantes */
+  /* Brand color and its variants */
   --color-brand: #1f1c8c;
   --color-brand-hover: #17125e;
   --color-brand-light: #4846d4;
@@ -29,10 +29,10 @@
   --color-brand-soft: #f1f1fb;
   --color-brand-soft-line: #dcdbf3;
   --color-brand-tint: #f7f7fc;
-  --color-on-brand: #ffffff; /* texte sur fond brand */
+  --color-on-brand: #ffffff; /* text on brand background */
   --color-disabled-fill: #c7c7d6;
 
-  /* États */
+  /* States */
   --color-success: #0b6b44;
   --color-success-soft: #e7f5ee;
   --color-success-dot: #2f9e6b;
@@ -44,16 +44,16 @@
   --color-beginner: #0f6b5a;
   --color-beginner-soft: #e3f3ee;
 
-  /* Blocs de code et notifications */
+  /* Code blocks and notifications */
   --color-code-surface: #12121a;
   --color-code-ink: #e8e8f0;
   --color-toast: #1d1d1f;
 
-  /* Polices */
+  /* Fonts */
   --font-sans: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Tailles de texte, du plus grand au plus petit */
+  /* Text sizes, from largest to smallest */
   --text-display-xl: 40px;
   --text-display-xl--line-height: 1.1;
   --text-display-xl--font-weight: 600;
@@ -92,7 +92,7 @@
   --text-label: 12px;
   --text-label--line-height: 1.3;
   --text-label--font-weight: 500;
-  --text-eyebrow: 12px; /* petit sur-titre */
+  --text-eyebrow: 12px; /* small overline */
   --text-eyebrow--line-height: 1.3;
   --text-eyebrow--font-weight: 500;
   --text-eyebrow--letter-spacing: 0.06em;
@@ -103,7 +103,7 @@
   --text-numeral--line-height: 1;
   --text-numeral--font-weight: 500;
 
-  /* Arrondis */
+  /* Border radii */
   --radius-xs: 8px;
   --radius-sm: 10px;
   --radius-md: 12px;
@@ -114,7 +114,7 @@
   --radius-modal: 26px;
   --radius-full: 999px;
 
-  /* Ombres */
+  /* Shadows */
   --shadow-menu: 0 16px 40px #11111820;
   --shadow-modal: 0 30px 80px #11111824;
   --shadow-glass: 0 16px 32px #1111181f, inset 0 1px 0 #ffffffe6;
@@ -122,14 +122,14 @@
   --shadow-knob: 0 2px 4px #0000002e; 
   --shadow-focus-ring: 0 0 0 4px #1f1c8c1a;
 
-  /* Hauteurs des boutons et champs */
+  /* Button and field heights */
   --height-control-xl: 52px;
   --height-control-lg: 46px;
   --height-control-md: 44px;
   --height-control-sm: 40px;
   --height-control-xs: 34px;
 
-  /* Largeurs : barre latérale et largeur max du contenu */
+  /* Widths: sidebar and max content width */
   --width-sidebar: 248px;
   --container-wizard: 420px;
   --container-form: 560px;
@@ -137,14 +137,16 @@
   --container-list: 880px;
   --container-page: 1320px;
 
-  /* Animations d'apparition */
+  /* Enter animations */
   --animate-rise: rise .45s ease both;
   --animate-fade: fade .25s ease both;
+  --animate-slide-down: slide-down .3s ease both;
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-down { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
 }
 
-/* Style par défaut de toute l'app */
+/* Default style for the whole app */
 @layer base {
   body {
     @apply bg-surface text-ink font-sans text-body antialiased;
