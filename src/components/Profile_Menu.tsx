@@ -8,7 +8,7 @@ import { getInitials } from '../utils/getInitials'
 type ProfileMenuProps = {
   // User's full name
   name: string
-  // Role shown in the button (e.g. "Apprenante")
+  // Role shown in the button
   role: string
   // Status shown in green in the menu header (defaults to "Connecté")
   statusLabel?: string

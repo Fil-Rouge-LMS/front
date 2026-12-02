@@ -5,7 +5,6 @@ import { getInitials } from '../utils/getInitials'
 type ProfileButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   // User's full name
   name: string
-  // Role shown below the name (e.g. "Apprenante")
   role: string
 }
 

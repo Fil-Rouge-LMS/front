@@ -27,9 +27,6 @@ type CourseCardProps = {
   className?: string
 }
 
-// "1 module", "5 modules"
-const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? 's' : ''}`
-
 // Course card: image with level and type, title, description, details, then the course status
 export function Course_Card({
   category,
