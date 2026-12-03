@@ -12,7 +12,7 @@ type CourseStatus = MyCourseStatus
 type StatusFilter = 'all' | CourseStatus
 
 type MyCourse = {
-  id: number
+  id: string
   title: string
   level: Level
   // Course type, shown on the row ("Web")
@@ -22,14 +22,6 @@ type MyCourse = {
   progress: number
 }
 
-// TODO: replace with the learner's courses from the API
-const MY_COURSES: MyCourse[] = [
-  { id: 1, title: 'JavaScript moderne', level: 'intermediate', category: 'Développement', moduleCount: 6, hours: 12, progress: 27 },
-  { id: 2, title: 'Git et GitHub en équipe', level: 'intermediate', category: 'Outils', moduleCount: 4, hours: 5, progress: 50 },
-  { id: 3, title: 'Bases de données & SQL', level: 'intermediate', category: 'Données', moduleCount: 5, hours: 8, progress: 0 },
-  { id: 4, title: 'Premiers pas en Python', level: 'beginner', category: 'Développement', moduleCount: 5, hours: 8, progress: 100 },
-]
-
 // Status deduced from the progress
 const courseStatus = (course: MyCourse): CourseStatus => {
   if (course.progress >= 100) return 'completed'
@@ -37,22 +29,25 @@ const courseStatus = (course: MyCourse): CourseStatus => {
   return 'not_started'
 }
 
-const countByStatus = (status: CourseStatus) =>
-  MY_COURSES.filter((course) => courseStatus(course) === status).length
-
-const STATUS_OPTIONS: SegmentedSwitchOption<StatusFilter>[] = [
-  { value: 'all', label: 'Tous', count: MY_COURSES.length },
-  { value: 'in_progress', label: 'En cours', count: countByStatus('in_progress') },
-  { value: 'not_started', label: 'À commencer', count: countByStatus('not_started') },
-  { value: 'completed', label: 'Terminés', count: countByStatus('completed') },
-]
-
 export function MyCoursesPage() {
   const navigate = useNavigate()
   const [status, setStatus] = useState<StatusFilter>('all')
 
+  // TODO: load the learner's courses once the API exposes the enrollments
+  const myCourses: MyCourse[] = []
+
+  const countByStatus = (value: CourseStatus) =>
+    myCourses.filter((course) => courseStatus(course) === value).length
+
+  const statusOptions: SegmentedSwitchOption<StatusFilter>[] = [
+    { value: 'all', label: 'Tous', count: myCourses.length },
+    { value: 'in_progress', label: 'En cours', count: countByStatus('in_progress') },
+    { value: 'not_started', label: 'À commencer', count: countByStatus('not_started') },
+    { value: 'completed', label: 'Terminés', count: countByStatus('completed') },
+  ]
+
   // Courses matching the selected status, to display below
-  const filteredCourses = MY_COURSES.filter(
+  const filteredCourses = myCourses.filter(
     (course) => status === 'all' || courseStatus(course) === status,
   )
 
@@ -63,7 +58,7 @@ export function MyCoursesPage() {
         <div className="flex flex-col gap-3">
           <h1 className="text-display-xl">Mes cours</h1>
           <p className="max-w-form text-body-lg text-ink-muted">
-            {MY_COURSES.length} cours {MY_COURSES.length > 1 ? 'suivis' : 'suivi'} · reprenez là
+            {myCourses.length} cours {myCourses.length > 1 ? 'suivis' : 'suivi'} · reprenez là
             où vous vous êtes arrêté.
           </p>
         </div>
@@ -77,7 +72,7 @@ export function MyCoursesPage() {
       {/* ------------------------------ Content ----------------------------- */}
       <Segmented_Switch
         aria-label="Filtrer mes cours"
-        options={STATUS_OPTIONS}
+        options={statusOptions}
         value={status}
         onChange={setStatus}
         className="mt-12"
@@ -102,7 +97,9 @@ export function MyCoursesPage() {
         </ul>
       ) : (
         <p className="mt-8 rounded-2xl border border-dashed border-line-dashed p-10 text-center text-body text-ink-muted">
-          Aucun cours dans cette catégorie.
+          {myCourses.length === 0
+            ? 'Vous ne suivez encore aucun cours. Inscrivez-vous depuis le catalogue.'
+            : 'Aucun cours dans cette catégorie.'}
         </p>
       )}
       {/* -------------------------------------------------------------------- */}

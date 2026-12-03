@@ -31,6 +31,10 @@ export function My_Courses_Card({ courses, onSeeAll, className = '' }: MyCourses
         {onSeeAll && <Text_Button onClick={onSeeAll}>Tout voir</Text_Button>}
       </div>
 
+      {courses.length === 0 && (
+        <p className="pt-4 text-body text-ink-muted">Vous ne suivez encore aucun cours.</p>
+      )}
+
       <ul className="divide-y divide-line">
         {courses.map((course) => {
           const percent = Math.round(Math.min(100, Math.max(0, course.progress)))

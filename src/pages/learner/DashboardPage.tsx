@@ -3,28 +3,22 @@ import { Learner_Stats } from '../../components/Learner_Stats'
 import { My_Courses_Card, type CourseProgress } from '../../components/My_Courses_Card'
 import { New_Course_Card } from '../../components/New_Course_Card'
 import { Recent_Results_Card, type QuizResult } from '../../components/Recent_Results_Card'
-import { Resume_Lesson_Banner } from '../../components/Resume_Lesson_Banner'
 import { Secondary_Button } from '../../components/Secondary_Button'
+import { useCatalogue } from '../../hooks/useCatalogue'
 import { useSession } from '../../hooks/useSession'
-
-// TODO: replace with the learner's courses from the API
-const MY_COURSES: CourseProgress[] = [
-  { title: 'JavaScript moderne', progress: 27 },
-  { title: 'Git et GitHub en équipe', progress: 50 },
-  { title: 'Bases de données & SQL', progress: 0 },
-  { title: 'Premiers pas en Python', progress: 100 },
-]
-
-// TODO: replace with the learner's latest quiz results from the API
-const RECENT_RESULTS: QuizResult[] = [
-  { title: 'Git · quiz du module 2', score: 40 },
-  { title: 'JavaScript · quiz du module 1', score: 85 },
-  { title: 'Python · mini-projet', score: 85 },
-]
 
 export function DashboardPage() {
   const { user } = useSession()
   const navigate = useNavigate()
+
+  // TODO: load the learner's courses and quiz results once the API exposes
+  // the enrollments and the progression
+  const myCourses: CourseProgress[] = []
+  const recentResults: QuizResult[] = []
+
+  // The catalogue is sorted newest first: its first course is the latest one
+  const { data: catalogue } = useCatalogue({ limit: 1 })
+  const latestCourse = catalogue?.courses[0]
 
   return (
     <div>
@@ -51,15 +45,7 @@ export function DashboardPage() {
 
         {/* ----- Left ----- */}
         <div className="flex flex-col gap-6">
-          {/* TODO: replace with the learner's lesson in progress from the API */}
-          <Resume_Lesson_Banner
-            courseTitle="JavaScript moderne"
-            lessonTitle="Leçon 3 · Les fonctions fléchées"
-            subtitle="Module 2 · Fonctions et portée · 9 min de lecture"
-            progress={27}
-          />
-
-          <My_Courses_Card courses={MY_COURSES} onSeeAll={() => navigate('/mes-cours')} />
+          <My_Courses_Card courses={myCourses} onSeeAll={() => navigate('/mes-cours')} />
         </div>
         {/* ----------------- */}
 
@@ -67,21 +53,22 @@ export function DashboardPage() {
         {/* ----- Right ----- */}
         <div className="flex flex-col gap-6">
           <Learner_Stats
-            followedCourses={MY_COURSES.length}
-            completedCourses={MY_COURSES.filter((course) => course.progress === 100).length}
-            // TODO: replace with the number of passed quizzes from the API
-            passedQuizzes={6}
+            followedCourses={myCourses.length}
+            completedCourses={myCourses.filter((course) => course.progress === 100).length}
+            // TODO: count the passed quizzes once the API exposes them
+            passedQuizzes={0}
           />
 
-          <Recent_Results_Card results={RECENT_RESULTS} />
+          <Recent_Results_Card results={recentResults} />
 
-          {/* TODO: replace with the latest course from the API */}
-          <New_Course_Card
-            title="React : applications complètes"
-            level="advanced"
-            moduleCount={6}
-            onOpen={() => navigate('/catalogue')}
-          />
+          {latestCourse && (
+            <New_Course_Card
+              title={latestCourse.title}
+              level={latestCourse.level}
+              moduleCount={latestCourse.moduleCount}
+              onOpen={() => navigate('/catalogue')}
+            />
+          )}
         </div>
         {/* ----------------- */}
 
