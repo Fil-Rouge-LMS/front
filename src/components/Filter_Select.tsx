@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 // import { Check } from '../icon/Check'
-// import { ChevronDown } from '../icon/ChevronDown'
+import Chevron from '../icon/Chevron'
 
 export type FilterOption<T extends string = string> = {
   value: T
@@ -8,20 +8,21 @@ export type FilterOption<T extends string = string> = {
   label: string
   // Shorter text shown in the button. Defaults to label
   shortLabel?: string
-  // Number of matching items, shown on the right in the list
+  // Number of matching items
   count?: number
 }
 
 type FilterSelectProps<T extends string> = {
-  // Filter name shown in gray in the button
+  // Filter name
   label: string
-  // List of choices: adding an item to the array adds a row
+  // List of choices
   options: FilterOption<T>[]
   // Controlled mode: the value comes from the parent
   value?: T
   // Uncontrolled mode: initial value (defaults to the first choice)
   defaultValue?: T
   onChange?: (value: T) => void
+  align?: 'left' | 'right'
   className?: string
 }
 
@@ -32,6 +33,7 @@ export function Filter_Select<T extends string>({
   value,
   defaultValue,
   onChange,
+  align = 'left',
   className = '',
 }: FilterSelectProps<T>) {
   const id = useId()
@@ -132,15 +134,19 @@ export function Filter_Select<T extends string>({
         aria-controls={isOpen ? listId : undefined}
         onClick={() => (isOpen ? setIsOpen(false) : open())}
         onKeyDown={handleButtonKeyDown}
-        className="relative inline-flex h-control-sm cursor-pointer items-center gap-1.5 rounded-md border border-line-strong bg-surface px-4 text-body transition-colors outline-none hover:bg-surface-hover focus-visible:shadow-focus-ring"
+        className={`relative inline-flex h-control-sm cursor-pointer items-center gap-1.5 rounded-md border bg-surface px-4 text-caption transition-colors outline-none hover:bg-surface-hover focus-visible:shadow-focus-ring ${
+          // Blue border while the list is open
+          isOpen ? 'border-brand' : 'border-line-strong'
+        }`}
       >
         <span className="text-ink-subtle">{label}</span>
         <span className="font-semibold text-ink">
           {selectedOption?.shortLabel ?? selectedOption?.label}
         </span>
-        {/* <ChevronDown
-          className={`ml-1.5 text-ink-subtle transition-transform ${isOpen ? 'rotate-180' : ''}`}
-        /> */}
+        <Chevron
+          direction="down"
+          className={`ml-1.5 size-4 text-ink-subtle transition-transform ${isOpen ? 'rotate-180' : ''}`}
+        />
 
         {/* Dot in the corner, overlapping the button edge, when a filter is active */}
         {isFiltered && (
@@ -160,7 +166,9 @@ export function Filter_Select<T extends string>({
           aria-label={label}
           aria-activedescendant={optionId(activeIndex)}
           onKeyDown={handleListKeyDown}
-          className="absolute top-full left-0 z-10 mt-2 min-w-64 animate-fade rounded-2xl border border-line bg-surface p-2 shadow-menu outline-none"
+          className={`absolute top-full z-10 mt-2 min-w-64 animate-fade rounded-2xl border border-line bg-surface p-2 shadow-menu outline-none ${
+            align === 'right' ? 'right-0' : 'left-0'
+          }`}
         >
           {options.map((option, index) => {
             const isSelected = option.value === selectedValue
@@ -176,9 +184,9 @@ export function Filter_Select<T extends string>({
                 onMouseEnter={() => setActiveIndex(index)}
                 className={`flex cursor-pointer items-center gap-3 rounded-sm px-4 py-2 ${isActive ? 'bg-surface-subtle' : ''}`}
               >
-                <span className="flex-1 text-body-lg text-ink">{option.label}</span>
+                <span className="flex-1 text-caption text-ink">{option.label}</span>
                 {option.count !== undefined && (
-                  <span className="text-body text-ink-subtle tabular-nums">{option.count}</span>
+                  <span className="text-caption text-ink-subtle tabular-nums">{option.count}</span>
                 )}
                 {/* {isSelected && <Check className="text-ink" />} */}
               </li>
