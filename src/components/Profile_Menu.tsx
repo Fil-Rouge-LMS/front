@@ -18,7 +18,6 @@ type ProfileMenuProps = {
   className?: string
 }
 
-// Profile_Button that opens a menu below it: user header, profile, settings, logout
 export function Profile_Menu({
   name,
   role,
@@ -94,9 +93,10 @@ export function Profile_Menu({
         close()
         onSelect?.()
       }}
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2.5 text-left text-body-lg outline-none hover:bg-surface-subtle focus-visible:bg-surface-subtle ${danger ? 'text-danger' : 'text-ink'}`}
+      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2 text-left text-body-sm outline-none hover:bg-surface-subtle focus-visible:bg-surface-subtle ${danger ? 'text-danger' : 'text-ink'}`}
     >
-      <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center">
+      {/* Icon slot, hidden while there is no icon */}
+      <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center empty:hidden">
         {icon}
       </span>
       {label}
@@ -125,31 +125,31 @@ export function Profile_Menu({
           role="menu"
           aria-label={`Menu de ${name}`}
           onKeyDown={handleMenuKeyDown}
-          className="absolute top-full right-0 z-10 mt-2 w-72 animate-fade rounded-2xl border border-line bg-surface p-2 shadow-menu"
+          className="absolute top-full right-0 z-10 mt-2 w-56 animate-fade rounded-xl border border-line bg-surface p-1.5 shadow-menu"
         >
           {/* Header: initials, name and status */}
-          <div className="flex items-center gap-3 px-3 py-2">
+          <div className="flex items-center gap-2.5 px-3 py-2">
             <span
               aria-hidden="true"
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-body-strong font-semibold text-brand select-none"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-caption font-semibold text-brand select-none"
             >
               {getInitials(name)}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-body-lg font-semibold text-ink">{name}</span>
-              <span className="flex items-center gap-1.5 text-body-sm text-success">
+              <span className="truncate text-body-sm font-semibold text-ink">{name}</span>
+              <span className="flex items-center gap-1.5 text-caption text-success">
                 <span aria-hidden="true" className="size-2 rounded-full bg-success" />
                 {statusLabel}
               </span>
             </span>
           </div>
 
-          <hr className="mx-1 my-2 border-line" />
+          <hr className="mx-1 my-1.5 border-line" />
 
           {item('Mon profil', null /* <User /> */, onProfile)}
           {item('Paramètres du compte', null /* <Settings /> */, onSettings)}
 
-          <hr className="mx-1 my-2 border-line" />
+          <hr className="mx-1 my-1.5 border-line" />
 
           {item('Se déconnecter', null /* <Logout /> */, onLogout, true)}
         </div>
