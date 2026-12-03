@@ -30,6 +30,10 @@ export function Recent_Results_Card({ results, className = '' }: RecentResultsCa
         Derniers résultats
       </h2>
 
+      {results.length === 0 && (
+        <p className="pt-4 text-body text-ink-muted">Aucun résultat pour le moment.</p>
+      )}
+
       <ul className="divide-y divide-line">
         {results.map((result, index) => {
           const score = Math.round(Math.min(100, Math.max(0, result.score)))
