@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { Toast_Provider } from './components/Toast_Provider'
 import { SessionProvider } from './contexts/SessionProvider'
 import { Learner_Layout } from './layouts/Learner_Layout'
+import { Teacher_Layout } from './layouts/Teacher_Layout'
 import { AdminLoginPage } from './pages/auth/AdminLoginPage'
 import { HealthPage } from './pages/HealthPage'
 import { RegisterPage } from './pages/auth/RegisterPage'
@@ -13,6 +14,7 @@ import { CatalogPage } from './pages/learner/CatalogPage'
 import { DashboardPage } from './pages/learner/DashboardPage'
 import { HistoryPage } from './pages/learner/HistoryPage'
 import { MyCoursesPage } from './pages/learner/MyCoursesPage'
+import { TeacherCoursePage } from './pages/teacher/TeacherCoursePage'
 
 function App() {
   return (
@@ -34,6 +36,10 @@ function App() {
                 <Route path="/catalogue" element={<CatalogPage />} />
                 <Route path="/mes-cours" element={<MyCoursesPage />} />
                 <Route path="/historique" element={<HistoryPage />} />
+              </Route>
+              {/* Teacher space: sidebar + the active page, teachers and admins only */}
+              <Route element={<Teacher_Layout />}>
+                <Route path="/formateur/cours/:courseId" element={<TeacherCoursePage />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

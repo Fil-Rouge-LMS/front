@@ -1,6 +1,5 @@
 import type { JSONContent } from '@tiptap/react'
-import { isAxiosError } from 'axios'
-import { failMessage } from './api-error'
+import { apiFailure, type ApiFailure } from './api-error'
 import { apiClient } from './client'
 
 export type Lesson = {
@@ -19,27 +18,8 @@ export type LessonInput = {
   content?: JSONContent
 }
 
-type Failure =
-  // refused by the API: the message comes from it, already in French
-  | { status: 'invalid'; message: string }
-  | { status: 'forbidden' }
-  | { status: 'not-found' }
-  | { status: 'unavailable' }
-
-export type LessonResult = { status: 'success'; lesson: Lesson } | Failure
-export type DeleteLessonResult = { status: 'success' } | Failure
-
-function apiFailure(error: unknown): Failure {
-  const status = isAxiosError(error) ? error.response?.status : undefined
-  if (status === 403) return { status: 'forbidden' }
-  if (status === 404) return { status: 'not-found' }
-  const message = failMessage(error)
-  // 400 (validation) and 409 (e.g. the last lesson of a published module)
-  if (status && status >= 400 && status < 500 && message) {
-    return { status: 'invalid', message }
-  }
-  return { status: 'unavailable' }
-}
+export type LessonResult = { status: 'success'; lesson: Lesson } | ApiFailure
+export type DeleteLessonResult = { status: 'success' } | ApiFailure
 
 // Every lesson route answers { status: 'success', data: lesson }; the
 // courseId sent by some of them is not used here

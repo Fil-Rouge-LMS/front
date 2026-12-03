@@ -1,21 +1,6 @@
-import type { Level } from '../utils/levels'
+import { LEVEL_FROM_API, LEVEL_TO_API, type ApiLevel, type Level } from '../utils/levels'
 import type { Theme } from '../utils/themes'
 import { apiClient } from './client'
-
-// The API writes levels in upper case, the front in lower case
-type ApiLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'
-
-const LEVEL_FROM_API: Record<ApiLevel, Level> = {
-  BEGINNER: 'beginner',
-  INTERMEDIATE: 'intermediate',
-  ADVANCED: 'advanced',
-}
-
-const LEVEL_TO_API: Record<Level, ApiLevel> = {
-  beginner: 'BEGINNER',
-  intermediate: 'INTERMEDIATE',
-  advanced: 'ADVANCED',
-}
 
 type ApiCatalogueItem = {
   id: string

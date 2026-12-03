@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { failureText } from '../api/api-error'
 import type { JSONContent } from '@tiptap/react'
 import {
   createLesson,
@@ -24,19 +25,6 @@ type LessonModalProps = {
   lessonId?: string
   onSaved?: (lesson: Lesson) => void
   onDeleted?: (lessonId: string) => void
-}
-
-// Messages for the failures that do not come with one from the API
-const FAILURE_MESSAGES = {
-  forbidden: 'Vous ne pouvez gérer que vos propres cours.',
-  'not-found': 'Cette leçon n’existe plus.',
-  unavailable: 'Le service est indisponible. Réessayez dans quelques instants.',
-}
-
-function failureMessage(
-  result: { status: 'invalid'; message: string } | { status: keyof typeof FAILURE_MESSAGES },
-) {
-  return result.status === 'invalid' ? result.message : FAILURE_MESSAGES[result.status]
 }
 
 // Modal to write a lesson: title, then the content in the Tiptap editor.
@@ -84,7 +72,7 @@ function Lesson_Form({
         setTitle(result.lesson.title)
         setContent(result.lesson.content)
       } else {
-        setError(failureMessage(result))
+        setError(failureText(result))
       }
       setIsLoading(false)
     })
@@ -110,7 +98,7 @@ function Lesson_Form({
 
     setIsSaving(false)
     if (result.status !== 'success') {
-      setError(failureMessage(result))
+      setError(failureText(result))
       return
     }
     showToast(isEditing ? 'Leçon enregistrée' : 'Leçon ajoutée')
@@ -133,7 +121,7 @@ function Lesson_Form({
     setIsSaving(false)
     setIsConfirmingDelete(false)
     if (result.status !== 'success') {
-      setError(failureMessage(result))
+      setError(failureText(result))
       return
     }
     showToast('Leçon supprimée')
